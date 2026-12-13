@@ -70,3 +70,11 @@ html body #contato button[type=submit]:hover{background:#17924A}
 
 html body footer{background:var(--anil-escuro)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Galeria no celular: impede zoom por toque duplo ou pinça */
+#modal-galeria{touch-action:manipulation}
+#imagem-modal{
+  touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;
+  -webkit-user-drag:none;-webkit-touch-callout:none;
+}
