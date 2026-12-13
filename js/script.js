@@ -180,3 +180,22 @@ form.addEventListener('submit', (e) => {
     
     form.reset();
 });
+
+// Deslizar o dedo para trocar de foto (celular)
+let toqueX = 0, toqueY = 0;
+
+modal.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    toqueX = e.touches[0].clientX;
+    toqueY = e.touches[0].clientY;
+}, { passive: true });
+
+modal.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - toqueX;
+    const dy = t.clientY - toqueY;
+    // só conta se foi um deslize horizontal claro
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        mudarImagem(dx < 0 ? 1 : -1);
+    }
+}, { passive: true });
